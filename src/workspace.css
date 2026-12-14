@@ -1,0 +1,45 @@
+.canvas .workspace {margin-top:20px; gap:18px; display:flex; flex-flow:row wrap; align-items:flex-start}
+.workspace > :not(.follow-up) {flex:1 1 100%; min-width:0}
+.canvas .brief h1 {color:#143b32;font-size:clamp(25px,3vw,36px); text-wrap:balance}
+.brief p {color:var(--muted); font-size:16px; line-height:1.5; margin-top:7px}
+.brief, .generated-group, .follow-up {overflow-wrap:anywhere}
+.generated-group > h2 {font-weight:600; letter-spacing:-.025em; font-size:17px; margin:4px 0 10px}
+.group-body {display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+.group-body.columns {grid-template-columns:repeat(auto-fit,minmax(min(100%,292px),1fr))}
+.group-body.columns > :is(.rule-card,.answer-summary,.comparison,.rules,.measure,.cost) {grid-column:1/-1}
+.group-body.columns > .tool:not(.sheet) {min-width:0}
+.canvas .metric-line {grid-template-columns:56px minmax(16px,1fr) max-content; gap:10px}
+.sheet-head,.sheet-actions {display:flex;align-items:center;gap:18px}
+.sheet-head {margin:0 0 12px}
+.sheet-head button {width:84px;flex-shrink:0;border-radius:14px;background:#f5f7f6}
+.sheet-head .fixture {width:100%;mix-blend-mode:multiply}
+.sheet h3 {font-size:19px}
+.sheet dl div {gap:10px}
+.sheet dd {white-space:normal; text-align:right; overflow-wrap:anywhere}
+.sheet-actions {justify-content:space-between; margin-top:16px;font-size:13px}
+.sheet-actions .primary {font-size:13px;padding:8px 11px}
+.follow-up {padding:10px 16px; color:#125d4e; background:#fff; border:1px solid #c9ded6; border-radius:18px; text-align:left; font-size:14px; max-width:100%}
+.follow-up:hover {background:#e3f2eb;border-color:#91baab}
+.canvas .follow-up + .follow-up {margin-left:-6px}
+@media (max-width:680px) {
+  .canvas .workspace {gap:14px; margin-top:12px}
+  .canvas .follow-up + .follow-up {margin-left:0}
+  .brief p {font-size:14px}
+  .sheet dl div {flex-direction:row;justify-content:space-between}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .workspace > *, .group-body > * {animation:enter-part .22s ease-out}
+  @keyframes enter-part {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+
+.rule-grid .range {white-space:nowrap}
+.rule-grid .range input {flex:1}
+@media(min-width:540px){
+  .group-body.columns:has(.sheet) {grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr))}
+}
+@media(min-width:540px) and (max-width:860px){
+  .sheet-head {gap:10px}
+  .sheet-head button {width:60px}
+  .sheet dl {font-size:13px}
+  .sheet-actions {gap:8px; flex-wrap:wrap}
+}

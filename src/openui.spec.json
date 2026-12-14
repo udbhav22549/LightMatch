@@ -1,0 +1,694 @@
+{
+  "root": "Workspace",
+  "components": {
+    "Workspace": {
+      "signature": "Workspace(children: (Brief | Group | Stack | Columns | FollowUp | Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "description": "Arrange the components that answer this turn."
+    },
+    "Brief": {
+      "signature": "Brief(title: string, guide: string)",
+      "description": "The title and one short contextual explanation or clarifying question for this turn."
+    },
+    "Group": {
+      "signature": "Group(title: string, layout: \"stack\" | \"columns\", items: (Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "description": "A titled region. Use columns to juxtapose compact cards or stack for full-width content."
+    },
+    "Stack": {
+      "signature": "Stack(items: (Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "description": "A vertical set of related tools. Can form a single column within Columns."
+    },
+    "Columns": {
+      "signature": "Columns(items: (Stack | Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "description": "Put independent tools or stacks side by side, in the order requested."
+    },
+    "FollowUp": {
+      "signature": "FollowUp(question: string)",
+      "description": "A concise question the customer can click to revise this workspace."
+    },
+    "Diagram": {
+      "signature": "Diagram(brand: \"wipro\" | \"philips\" | \"sero\")",
+      "description": "Just one scaled cutout drawing, with measured opening overlaid if known. Use columns for multiple drawings."
+    },
+    "Metric": {
+      "signature": "Metric(brand: \"wipro\" | \"philips\" | \"sero\", field: \"model\" | \"cutout\" | \"lumens\" | \"watts\" | \"kelvin\" | \"ip\" | \"efficiency\")",
+      "description": "A single catalogue measurement or identifier with a computed difference where relevant."
+    },
+    "Notice": {
+      "signature": "Notice(topic: \"ip\" | \"family\" | \"opening\" | \"scope\" | \"availability\" | \"usage\")",
+      "description": "Sourced caveat about ingress protection, family size, measured opening, catalogue coverage, price and stock availability or energy assumptions."
+    },
+    "OpeningInput": {
+      "signature": "OpeningInput()",
+      "description": "Ask for a missing ceiling diameter with an editable measurement and submit control. Works alone."
+    },
+    "Choice": {
+      "signature": "Choice(question: string, options: string[])",
+      "description": "Ask one relevant clarifying question. Give two to four distinct first-person answers that can be sent verbatim. Works alone."
+    },
+    "CheckRule": {
+      "signature": "CheckRule(rule: \"opening\" | \"colour\" | \"output\" | \"power\" | \"ip\")",
+      "description": "One editable constraint. Opening includes a measurement input. Include one Verdict for all CheckRule items together."
+    },
+    "Verdict": {
+      "signature": "Verdict()",
+      "description": "Only with CheckRule. Calculates trade-offs from all active checks."
+    },
+    "EnergyEstimate": {
+      "signature": "EnergyEstimate()",
+      "description": "Interactive electricity cost and savings calculator."
+    },
+    "Ranking": {
+      "signature": "Ranking(metric: \"lumens\" | \"watts\" | \"efficiency\")",
+      "description": "Rank all lights on a single metric."
+    },
+    "SpecSheet": {
+      "signature": "SpecSheet(brand: \"wipro\" | \"philips\" | \"sero\", fields: \"model\" | \"cutout\" | \"lumens\" | \"watts\" | \"kelvin\" | \"ip\" | \"efficiency\"[])",
+      "description": "One real product. Choose just the relevant specification fields in the desired order."
+    },
+    "ReplacementComparison": {
+      "signature": "ReplacementComparison(view: \"fixtures\" | \"cutouts\")",
+      "description": "Full three-product catalogue with all specs, dimensions and actions. For sketches alone use Diagram."
+    },
+    "CutoutCheck": {
+      "signature": "CutoutCheck()",
+      "description": "Check an existing ceiling opening."
+    },
+    "LightOutput": {
+      "signature": "LightOutput()",
+      "description": "Compare rated light output and power."
+    },
+    "CustomerRequirements": {
+      "signature": "CustomerRequirements(preset: string)",
+      "description": "Evaluate customer priorities against both alternatives."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Workspace": {
+        "$ref": "#/$defs/Workspace"
+      },
+      "Brief": {
+        "$ref": "#/$defs/Brief"
+      },
+      "Group": {
+        "$ref": "#/$defs/Group"
+      },
+      "Stack": {
+        "$ref": "#/$defs/Stack"
+      },
+      "Columns": {
+        "$ref": "#/$defs/Columns"
+      },
+      "FollowUp": {
+        "$ref": "#/$defs/FollowUp"
+      },
+      "Diagram": {
+        "$ref": "#/$defs/Diagram"
+      },
+      "Metric": {
+        "$ref": "#/$defs/Metric"
+      },
+      "Notice": {
+        "$ref": "#/$defs/Notice"
+      },
+      "OpeningInput": {
+        "$ref": "#/$defs/OpeningInput"
+      },
+      "Choice": {
+        "$ref": "#/$defs/Choice"
+      },
+      "CheckRule": {
+        "$ref": "#/$defs/CheckRule"
+      },
+      "Verdict": {
+        "$ref": "#/$defs/Verdict"
+      },
+      "EnergyEstimate": {
+        "$ref": "#/$defs/EnergyEstimate"
+      },
+      "Ranking": {
+        "$ref": "#/$defs/Ranking"
+      },
+      "SpecSheet": {
+        "$ref": "#/$defs/SpecSheet"
+      },
+      "ReplacementComparison": {
+        "$ref": "#/$defs/ReplacementComparison"
+      },
+      "CutoutCheck": {
+        "$ref": "#/$defs/CutoutCheck"
+      },
+      "LightOutput": {
+        "$ref": "#/$defs/LightOutput"
+      },
+      "CustomerRequirements": {
+        "$ref": "#/$defs/CustomerRequirements"
+      }
+    },
+    "required": [
+      "Workspace",
+      "Brief",
+      "Group",
+      "Stack",
+      "Columns",
+      "FollowUp",
+      "Diagram",
+      "Metric",
+      "Notice",
+      "OpeningInput",
+      "Choice",
+      "CheckRule",
+      "Verdict",
+      "EnergyEstimate",
+      "Ranking",
+      "SpecSheet",
+      "ReplacementComparison",
+      "CutoutCheck",
+      "LightOutput",
+      "CustomerRequirements"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Workspace": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Brief"
+                },
+                {
+                  "$ref": "#/$defs/Group"
+                },
+                {
+                  "$ref": "#/$defs/Stack"
+                },
+                {
+                  "$ref": "#/$defs/Columns"
+                },
+                {
+                  "$ref": "#/$defs/FollowUp"
+                },
+                {
+                  "$ref": "#/$defs/Diagram"
+                },
+                {
+                  "$ref": "#/$defs/Metric"
+                },
+                {
+                  "$ref": "#/$defs/Notice"
+                },
+                {
+                  "$ref": "#/$defs/OpeningInput"
+                },
+                {
+                  "$ref": "#/$defs/Choice"
+                },
+                {
+                  "$ref": "#/$defs/CheckRule"
+                },
+                {
+                  "$ref": "#/$defs/Verdict"
+                },
+                {
+                  "$ref": "#/$defs/EnergyEstimate"
+                },
+                {
+                  "$ref": "#/$defs/Ranking"
+                },
+                {
+                  "$ref": "#/$defs/SpecSheet"
+                },
+                {
+                  "$ref": "#/$defs/ReplacementComparison"
+                },
+                {
+                  "$ref": "#/$defs/CutoutCheck"
+                },
+                {
+                  "$ref": "#/$defs/LightOutput"
+                },
+                {
+                  "$ref": "#/$defs/CustomerRequirements"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "Arrange the components that answer this turn."
+      },
+      "Brief": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "guide": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "guide"
+        ],
+        "additionalProperties": false,
+        "description": "The title and one short contextual explanation or clarifying question for this turn."
+      },
+      "Group": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "stack",
+              "columns"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Diagram"
+                },
+                {
+                  "$ref": "#/$defs/Metric"
+                },
+                {
+                  "$ref": "#/$defs/Notice"
+                },
+                {
+                  "$ref": "#/$defs/OpeningInput"
+                },
+                {
+                  "$ref": "#/$defs/Choice"
+                },
+                {
+                  "$ref": "#/$defs/CheckRule"
+                },
+                {
+                  "$ref": "#/$defs/Verdict"
+                },
+                {
+                  "$ref": "#/$defs/EnergyEstimate"
+                },
+                {
+                  "$ref": "#/$defs/Ranking"
+                },
+                {
+                  "$ref": "#/$defs/SpecSheet"
+                },
+                {
+                  "$ref": "#/$defs/ReplacementComparison"
+                },
+                {
+                  "$ref": "#/$defs/CutoutCheck"
+                },
+                {
+                  "$ref": "#/$defs/LightOutput"
+                },
+                {
+                  "$ref": "#/$defs/CustomerRequirements"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "title",
+          "layout",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "A titled region. Use columns to juxtapose compact cards or stack for full-width content."
+      },
+      "Diagram": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "enum": [
+              "wipro",
+              "philips",
+              "sero"
+            ]
+          }
+        },
+        "required": [
+          "brand"
+        ],
+        "additionalProperties": false,
+        "description": "Just one scaled cutout drawing, with measured opening overlaid if known. Use columns for multiple drawings."
+      },
+      "Metric": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "enum": [
+              "wipro",
+              "philips",
+              "sero"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "model",
+              "cutout",
+              "lumens",
+              "watts",
+              "kelvin",
+              "ip",
+              "efficiency"
+            ]
+          }
+        },
+        "required": [
+          "brand",
+          "field"
+        ],
+        "additionalProperties": false,
+        "description": "A single catalogue measurement or identifier with a computed difference where relevant."
+      },
+      "Notice": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "ip",
+              "family",
+              "opening",
+              "scope",
+              "availability",
+              "usage"
+            ]
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false,
+        "description": "Sourced caveat about ingress protection, family size, measured opening, catalogue coverage, price and stock availability or energy assumptions."
+      },
+      "OpeningInput": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "Ask for a missing ceiling diameter with an editable measurement and submit control. Works alone."
+      },
+      "Choice": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "question",
+          "options"
+        ],
+        "additionalProperties": false,
+        "description": "Ask one relevant clarifying question. Give two to four distinct first-person answers that can be sent verbatim. Works alone."
+      },
+      "CheckRule": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "enum": [
+              "opening",
+              "colour",
+              "output",
+              "power",
+              "ip"
+            ]
+          }
+        },
+        "required": [
+          "rule"
+        ],
+        "additionalProperties": false,
+        "description": "One editable constraint. Opening includes a measurement input. Include one Verdict for all CheckRule items together."
+      },
+      "Verdict": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "Only with CheckRule. Calculates trade-offs from all active checks."
+      },
+      "EnergyEstimate": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "Interactive electricity cost and savings calculator."
+      },
+      "Ranking": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "lumens",
+              "watts",
+              "efficiency"
+            ]
+          }
+        },
+        "required": [
+          "metric"
+        ],
+        "additionalProperties": false,
+        "description": "Rank all lights on a single metric."
+      },
+      "SpecSheet": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "enum": [
+              "wipro",
+              "philips",
+              "sero"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "model",
+                "cutout",
+                "lumens",
+                "watts",
+                "kelvin",
+                "ip",
+                "efficiency"
+              ]
+            }
+          }
+        },
+        "required": [
+          "brand",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "description": "One real product. Choose just the relevant specification fields in the desired order."
+      },
+      "ReplacementComparison": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "fixtures",
+              "cutouts"
+            ]
+          }
+        },
+        "required": [
+          "view"
+        ],
+        "additionalProperties": false,
+        "description": "Full three-product catalogue with all specs, dimensions and actions. For sketches alone use Diagram."
+      },
+      "CutoutCheck": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "Check an existing ceiling opening."
+      },
+      "LightOutput": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "Compare rated light output and power."
+      },
+      "CustomerRequirements": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "preset"
+        ],
+        "additionalProperties": false,
+        "description": "Evaluate customer priorities against both alternatives."
+      },
+      "Stack": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Diagram"
+                },
+                {
+                  "$ref": "#/$defs/Metric"
+                },
+                {
+                  "$ref": "#/$defs/Notice"
+                },
+                {
+                  "$ref": "#/$defs/OpeningInput"
+                },
+                {
+                  "$ref": "#/$defs/Choice"
+                },
+                {
+                  "$ref": "#/$defs/CheckRule"
+                },
+                {
+                  "$ref": "#/$defs/Verdict"
+                },
+                {
+                  "$ref": "#/$defs/EnergyEstimate"
+                },
+                {
+                  "$ref": "#/$defs/Ranking"
+                },
+                {
+                  "$ref": "#/$defs/SpecSheet"
+                },
+                {
+                  "$ref": "#/$defs/ReplacementComparison"
+                },
+                {
+                  "$ref": "#/$defs/CutoutCheck"
+                },
+                {
+                  "$ref": "#/$defs/LightOutput"
+                },
+                {
+                  "$ref": "#/$defs/CustomerRequirements"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "A vertical set of related tools. Can form a single column within Columns."
+      },
+      "Columns": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Stack"
+                },
+                {
+                  "$ref": "#/$defs/Diagram"
+                },
+                {
+                  "$ref": "#/$defs/Metric"
+                },
+                {
+                  "$ref": "#/$defs/Notice"
+                },
+                {
+                  "$ref": "#/$defs/OpeningInput"
+                },
+                {
+                  "$ref": "#/$defs/Choice"
+                },
+                {
+                  "$ref": "#/$defs/CheckRule"
+                },
+                {
+                  "$ref": "#/$defs/Verdict"
+                },
+                {
+                  "$ref": "#/$defs/EnergyEstimate"
+                },
+                {
+                  "$ref": "#/$defs/Ranking"
+                },
+                {
+                  "$ref": "#/$defs/SpecSheet"
+                },
+                {
+                  "$ref": "#/$defs/ReplacementComparison"
+                },
+                {
+                  "$ref": "#/$defs/CutoutCheck"
+                },
+                {
+                  "$ref": "#/$defs/LightOutput"
+                },
+                {
+                  "$ref": "#/$defs/CustomerRequirements"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "Put independent tools or stacks side by side, in the order requested."
+      },
+      "FollowUp": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "additionalProperties": false,
+        "description": "A concise question the customer can click to revise this workspace."
+      }
+    }
+  }
+}
