@@ -58,7 +58,7 @@ export function replacementApi(env, request = fetch) {
       const intro = isIntroduction(input.message);
       const answeringOpening = input.cutoutMm !== null && context.currentWorkspace?.includes("OpeningInput(");
       const required=decisionChecks(input.message,input.cutoutMm,context.activeRules,answeringOpening);
-      const scope=responseScope(input.message,required);
+      const scope=responseScope(input.message,required,context.currentWorkspace?.includes("RoomPreview("));
       if (!key) return send(503, { error: "Live generation is unavailable. Reload to try the demo." });
       try {
         const model = env.THESYS_MODEL || "google/gemini-3.5-flash-free";

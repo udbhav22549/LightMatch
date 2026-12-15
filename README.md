@@ -2,17 +2,29 @@
 
 Will a replacement downlight fit the hole already in your ceiling? In this three-model demo, one alternative needs 5 mm more space. The other has a 150 mm family reference and gives 11.8% less light than the original. LightMatch helps a dealer and customer decide which trade-offs are worth checking with an electrician.
 
-[**Watch the one-minute walkthrough**](https://youtu.be/LU5KICronsg) · [See OpenUI draw the cutouts](https://youtu.be/LU5KICronsg?t=26)
+[**Watch the original cutout walkthrough**](https://youtu.be/LU5KICronsg) · [See OpenUI draw the cutouts](https://youtu.be/LU5KICronsg?t=26)
 
-[![OpenUI generating three cutout diagrams for the same ceiling opening](walkthrough.jpg)](https://youtu.be/LU5KICronsg)
+![LightMatch showing a 12 × 14 ft living room with four Wipro lights and the controls for angle, quantity and brightness](room-preview.jpg)
 
-Built for the [Burn The Chat Application track](https://www.burnthechat.com/). Ask about fit, then ask for drawings or monthly electricity costs. OpenUI generates the interface for each question. LightMatch uses the catalogue and your inputs to calculate the numbers.
+Built for the [Burn The Chat Application track](https://www.burnthechat.com/). Ask about fit, compare the cutouts, then preview the lights in a room or estimate monthly electricity costs. OpenUI generates the interface for each question. LightMatch uses the catalogue and your inputs to calculate the numbers.
 
 ## Try it in 30 seconds
 
-Open **LightMatch - Sample.html** in a modern browser. Choose **Try a 150 mm example**, then **Allow ±12% for Philips**. Choose **Shortlist Philips**, then download the note for your electrician. To try a different opening, start a new chat and choose **Check my ceiling size**.
+Download [LightMatch - Sample.html](https://github.com/udbhav22549/LightMatch/raw/refs/heads/main/LightMatch%20-%20Sample.html) and open it in a modern browser. The standalone sample uses local OpenUI layouts. Follow the setup below for live generation.
 
-The sample works offline and uses local OpenUI layouts. The live version below asks OpenUI Gateway to compose each response from the component library. The two modes are labelled separately.
+**Preview a room.** Ask “How many Wipro lights for a 12 × 14 ft living room? Show it in 3D.” At the default 150 lux, the estimate is four Wipro lights, five Philips or four SERO. Choose a brand, drag to rotate the room, or select **Plan** for an overhead view. Try a narrower beam, add or remove a light, then choose **Auto** to return to the estimate.
+
+**Check a replacement.** Choose **Try a 150 mm example**, then **Allow ±12% for Philips**. Select **Shortlist Philips** to download a note for your electrician. To check another opening, start a new chat and select **Check my ceiling size**.
+
+## Room lighting estimates
+
+Enter width and length in feet or metres. You can add the ceiling height as a third dimension. Try “Show my 12 × 10 × 9 ft bedroom with four Philips downlights.” The room menu also supports a living room and an empty room. Adjust the room size, brand or target to update the automatic count. The electricity calculator carries over the selected quantity.
+
+**Soft** uses 100 lux, **Everyday** uses 150 lux and **Bright** uses 300 lux. The slider accepts 50–500 lux. These are adjustable examples for downlights supplying all the ambient light. See the [Energy Saving Trust lighting guide](https://www.energysavingtrust.org.uk/sites/default/files/reports/EST%20Lighting%20Guide%20-%20the%20Right%20Light.pdf#page=14) for context.
+
+LightMatch divides the desired lumens (target lux × floor area in m²) by usable lumens per fixture (catalogue lumens × 0.60 utilisation × 0.80 maintenance) and rounds up. These are shared planning assumptions. We do not have model-specific utilisation tables. See the [Eaton lighting design guide](https://www.eaton.com/content/dam/eaton/products/lighting-and-controls/mains-lighting/general-lighting/resources/mains-lighting-design-guide.pdf#page=5) for the lumen method.
+
+The sketch illustrates spread with an assumed 48° beam and a default ceiling height of 2.8 m. Changing the angle or height affects the drawing only. The floor diameter is `2 × ceiling height × tan(beam angle / 2)`. Actual light distribution depends on fixture optics, placement and room finishes. Verify dimensions and suitability before installation.
 
 ## Run locally
 
@@ -51,7 +63,7 @@ Ask “Keep my 150 mm opening, match colour and stay within 10% brightness”. T
 
 Live follow-ups can change the controls. Current values carry over when you add a panel. Scroll up to review earlier answers. Editing an older comparison uses its controls for the next question. Use **Reset** in the editor for defaults or **Clear** in another view to remove the constraints. A new question can set a different selection. A single explicit ceiling opening in mm, cm or inches fills the editable measurement in millimetres. For example, 6 inches becomes 152.4 mm and does not pass a 150 mm check. Ambiguous sizes require review. The shortlist requires both a measured cutout match and compliance with every selected rule. Restoring the saved comparison also restores its rules.
 
-## One-minute walkthrough
+## Original replacement walkthrough
 
 1. Start on **Which light will fit?** Open **View original light** to show why the 174 mm rim and 150 mm opening are different.
 2. Choose **Try a 150 mm example**. Neither alternative meets both constraints. Philips has 11.8% lower rated output. SERO needs a 155 mm cutout.
@@ -61,6 +73,8 @@ Live follow-ups can change the controls. Current values carry over when you add 
 6. End on **Shortlist**. The exact Philips cutout needs confirmation for order code 919515812855. Both alternatives are IP20 versus the original IP44. No purchase or installation is approved by the app.
 
 ## How it works
+
+- OpenUI selects a `RoomPreview` component for room questions. `src/room.js` interprets measurements and computes quantities from the catalogue. `src/RoomView.jsx` and `src/RoomSketch.jsx` render the controls, beam geometry, 3D projection and floor plan. The model cannot supply its own lamp output or calculated quantity.
 
 - `src/main.jsx` owns the transcript, fixed composer and live request. `src/ChatTurn.jsx` renders an independent OpenUI reply per message. `src/thread.js` picks the comparison and recent questions to send with each follow-up. Opening a saved comparison is an explicit local action. New chat cancels generation and clears the session.
 - `src/conversation.js` carries editable values and recent questions. A clear new size or percentage can update the prior measurement or tolerance. Use explicit units for reliable changes.
@@ -72,7 +86,7 @@ Live follow-ups can change the controls. Current values carry over when you add 
 - `src/comparison.jsx` draws the common-scale SVG diagrams and interactive output bars. The fixture artwork in `src/fixtures.png` consists of AI-generated illustrations. Exact model appearance, dimensions and real installed light distribution cannot be inferred from the illustrations.
 - `src/lighting.js` checks colour, output, wattage and IP independently of fixture shape. Each new category needs verified product data, fit rules, views and supported model codes. Only the round downlight demo is enabled.
 - `src/downlights.js` holds all specifications and source links. The app compares the typed diameter with nominal cutouts using exact equality. The shortlist stores a single measurement snapshot locally. A new save replaces it.
-- `finder.test.js` and `conversation.test.js` check follow-up state, streaming, matching, validation, stored snapshots, unsupported codes, sample requests and the API with mocked gateway responses. The tests use no real credentials.
+- `room.test.js`, `finder.test.js` and `conversation.test.js` check room sizing, automatic counts, follow-up state, streaming, matching, validation, stored snapshots, unsupported codes, sample requests and the API with mocked gateway responses. The tests use no real credentials.
 - `src/summary.js` checks the saved product and opening again before composing a note. `src/Shortlist.jsx` lets the customer copy or download it. Nothing is shared automatically.
 
 ## Evidence and limits
