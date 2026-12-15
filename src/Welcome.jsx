@@ -1,8 +1,9 @@
 import React from "react";
-import {Ruler, ScanLine, ArrowUpRight} from "lucide-react";
+import {Ruler, ScanLine, ArrowUpRight, Box} from "lucide-react";
 import {original} from "./catalog.js";
 
 export const examples=[
+  {label:"How many lights?",icon:Box,text:"How many downlights do I need for my room?"},
   {label:"Check my ceiling size",icon:Ruler,text:"What will fit in my ceiling opening? I need help measuring it."},
   {label:"Try a 150 mm example",icon:ScanLine,text:"Keep my 150 mm ceiling opening and stay within 10% of Wipro’s brightness. Which replacement works?"},
 ];

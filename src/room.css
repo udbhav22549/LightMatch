@@ -1,0 +1,83 @@
+.lm-room { display:grid;grid-template-columns:minmax(0,1fr) 273px; background:white; border:1px solid #d9e2db;
+  border-radius:21px;overflow:hidden; box-shadow:0 5px 19px #173e3207; width:100%; text-align:left; color:#17392f; }
+.lm-stage {background:radial-gradient(ellipse at center,#254847,#142f31 70%,#102a2b); color:#f6f6e9; display:flex; flex-direction:column; justify-content:space-between; position:relative; isolation:isolate; padding:14px 16px 10px;min-width:0;}
+.lm-stage:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#c7ded322 .76px,transparent 1px) 0 0 / 17px 17px;}
+.lm-bar,.lm-caption,.lm-title,.lm-count,.lm-adjust span {display:flex;align-items:center;justify-content:space-between;}
+.lm-caption,.lm-caption span {display:flex;align-items:center;gap:7px;font-size:12px;color:#c7d9d4;}
+.lm-caption {min-height:32px;}
+.lm-bar,.lm-caption {z-index:1}
+.lm-model {display:grid;place-items:center;min-width:0; margin:-7px 0;user-select:none;}
+.lm-model[role=slider] {touch-action:pan-y;cursor:grab}
+.lm-model[role=slider]:active{cursor:grabbing}
+.lm-scene {width:100%;max-height:365px;display:block;overflow:visible;}
+.lm-room button { padding:7px 10px; font-size:13px; font-weight:550;line-height:1.2;min-height:32px; }
+.lm-room button:disabled{cursor:default;opacity:.48}
+.lm-room .lucide {width:15px;height:15px}
+.lm-room .lm-segment,.lm-products,.lm-count>div {display:flex;border-radius:12px;padding:3px;align-items:center}
+.lm-room .lm-segment,.lm-stage .lm-power {background:#061d208e; border:1px solid #749d8e52;}
+.lm-stage button:hover {background:#ffffff1c;color:#fff;}
+.lm-stage .lm-segment button[aria-pressed=true] {background:#e2eee5;color:#173f38;}
+.lm-stage .lm-power {border-radius:20px;color:#ceded7;min-width:67px}
+.lm-stage .lm-power[aria-pressed=true]{background:#ffdf98;color:#49340d}
+.lm-caption button {color:#ffe3a1;font-size:12px;}
+.lm-controls {padding:19px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0;font-size:14px;font-weight:550;}
+.lm-type {position:relative;max-width:calc(100% - 40px)}
+.lm-type select,.lm-units h2 {font:normal 26px/1.2 Georgia,serif;letter-spacing:-.75px;}
+.lm-type select {appearance:none;color:#17392f;background:transparent;border:0;cursor:pointer;max-width:100%;padding:1px 22px 2px 0;}
+.lm-type select:hover {color:#197352;}
+.lm-type select option {font:15px "Segoe UI",sans-serif;}
+.lm-type svg {position:absolute;right:3px;top:9px;pointer-events:none;}
+.lm-units {padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:white;}
+.lm-units p {margin:8px 0 15px;color:var(--muted);}
+.lm-units div {display:flex;gap:10px;flex-wrap:wrap}
+.lm-units button {background:#e4efe9;color:#115949;padding:10px 20px;border-radius:18px}
+.lm-units button:hover {background:#115949;color:white}
+.lm-title button {color:#526f67}
+.lm-products {gap:2px;background:#eff4ef;}
+.lm-products button {flex:1;color:#516a61;padding:7px 4px;}
+.lm-products button[aria-pressed=true] {background:#115949;color:white;box-shadow:0 1px 4px #14382e29;}
+.lm-output {color:#587069;font-weight:400;font-size:13px;margin-top:-7px;}
+.lm-count>div {border:1px solid #dbe6e0;padding:1px;}
+.lm-count b {min-width:29px;text-align:center;}
+.lm-adjust {display:grid;gap:9px;font-size:13px;}
+.lm-brightness {display:grid;gap:6px;}
+.lm-brightness>div {display:flex;gap:4px;}
+.lm-brightness button {flex:1;padding:5px 3px;font-size:12px;border:1px solid #dbe6e0;color:#41685e;border-radius:10px;}
+.lm-brightness button:hover {border-color:#689688;}
+.lm-brightness button[aria-pressed=true] {background:#dbefe2;color:#155848;border-color:#a8cdbc;}
+.lm-room .lm-adjust input[type=range] {accent-color:#116553; width:100%;padding:0;margin:0;cursor:pointer;box-shadow:none;border:none;height:18px;}
+.lm-dims {border-block:1px solid #e3ebe4;padding:11px 0;}
+.lm-dims summary {cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;}
+.lm-dims summary span {grid-column:1/-1;font-size:13px;font-weight:400;color:#557168;}
+.lm-dims[open] svg {transform:rotate(180deg)}
+.lm-dims .lm-adjust {margin-top:14px;}
+.lm-result {font-size:13px;color:#41685e;font-weight:400;}
+.lm-result strong {font-size:20px;color:#155949;margin-right:3px;letter-spacing:-.7px;font-weight:600;}
+.lm-room .lm-foot {grid-column:1/-1;font-size:12px;font-weight:400;line-height:1.5;color:#52665f;padding:11px 18px;margin:0;border-top:1px solid #e4ebe4}
+.lm-controls p {font-size:12px;color:#79531a;}
+.lm-room .lm-controls {gap:12px;}
+.lm-count>span {font-size:17px;display:flex;gap:6px;align-items:baseline;}
+.lm-count strong {font-size:30px;line-height:1;letter-spacing:-1px;color:#115949;}
+.lm-room .lm-count button {padding:5px 8px;}
+.lm-auto[aria-pressed=true]{background:#dbefe2;color:#155848;}
+.lm-room .lm-products button{flex-direction:column;gap:3px;min-width:0;}
+.lm-products b {font-size:12px;font-weight:400;opacity:.93;}
+.lm-method summary {display:flex;align-items:center;justify-content:space-between;color:#265a4f;cursor:pointer;font-weight:550;font-size:13px;}
+.lm-method[open] svg {transform:rotate(180deg)}
+.lm-method p {margin:8px 0 0;max-width:72ch;font-size:13px;line-height:1.5;}
+.lm-size-form>div {align-items:end;flex-wrap:wrap;}
+.lm-size-form label {display:grid;gap:6px;font-size:13px;flex:1 0 86px;min-width:0;}
+.lm-size-form label:first-child {flex-basis:144px;}
+.lm-size-form input,.lm-size-form select {width:100%;min-width:0;padding:8px 10px;border:1px solid #cddbd2;border-radius:10px;background:white;color:#14392f;font:inherit;height:42px;}
+.lm-size-form button {background:#115949;color:white;height:42px;}
+.lm-size-form [role=alert] {color:#86430b;}
+@media(max-width:740px) {
+  .lm-room{grid-template-columns:minmax(0,1fr);}
+  .lm-stage {padding:10px;}
+  .lm-controls {padding:16px;gap:12px;}
+  .lm-scene {max-height:300px;}
+  .lm-room .lm-foot {padding:10px 15px;}
+  .lm-dims summary{grid-template-columns:1fr auto auto;gap:7px}
+  .lm-dims summary span{grid-column:2;grid-row:1}
+  .lm-dims summary svg{grid-column:3;}
+}

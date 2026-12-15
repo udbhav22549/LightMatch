@@ -1,6 +1,7 @@
 import { maxTurns, nextInputs, settingsForProgram } from "./conversation.js";
 import { usageFor } from "./contract.js";
 import { parseOpening } from "./catalog.js";
+import {roomInputs,requestedRoomType} from "./room.js";
 
 export function emptyState() {
   return { workspace:"", rawOpening:"", suggestion:null, usage:usageFor(""),
@@ -15,6 +16,7 @@ export function prepareTurn(turns, prompt, id, sourceId) {
     ?? complete.findLast(t => !t.guidance) ?? complete.at(-1) ?? emptyState();
   const last=complete.at(-1);
   const inputs = nextInputs(prompt, source);
+  const {room,invalid}=roomInputs(prompt,source.room);
   const {settings, unchecked, workspace, view} = source;
   const history = complete.slice(-maxTurns).map(t => t.prompt);
   const context = {
@@ -26,10 +28,17 @@ export function prepareTurn(turns, prompt, id, sourceId) {
   function reply(program, status="complete") {
     if (!program) return pending;
     const next = settingsForProgram(program, prompt, settings, inputs.tolerance, unchecked);
+    const preview=program.preview;
+    // An explicit room or an edited selection takes precedence over guesses on follow-ups.
+    const roomState=preview ? {...room,
+      type:requestedRoomType(prompt) ?? source.room?.type ?? (preview.type==="current"?room.type:preview.type),
+      view:preview.view==="current"?room.view:preview.view} : source.room;
     return {
       id, prompt, status, workspace:program.workspace, guidance:program.guidance,
       source:program.source ?? program.workspace, model:program.model, local:!program.source,
-      ...inputs, settings:next, unchecked:unchecked.filter(k=>!next?.selected.includes(k)), view:null,
+      ...inputs,room:roomState,roomErrors:preview?invalid:[],
+      usage:preview && room.count!=null ? {...inputs.usage,count:String(room.count)} : inputs.usage,
+      settings:next, unchecked:unchecked.filter(k=>!next?.selected.includes(k)), view:null,
     };
   }
   return {pending, reply, context, cutoutMm:parseOpening(inputs.rawOpening)};

@@ -2,7 +2,7 @@
   "root": "Workspace",
   "components": {
     "Workspace": {
-      "signature": "Workspace(children: (Brief | Group | Stack | Columns | FollowUp | Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "signature": "Workspace(children: (Brief | Group | Stack | Columns | FollowUp | Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | RoomPreview | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
       "description": "Arrange the components that answer this turn."
     },
     "Brief": {
@@ -10,15 +10,15 @@
       "description": "The title and one short contextual explanation or clarifying question for this turn."
     },
     "Group": {
-      "signature": "Group(title: string, layout: \"stack\" | \"columns\", items: (Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "signature": "Group(title: string, layout: \"stack\" | \"columns\", items: (Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | RoomPreview | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
       "description": "A titled region. Use columns to juxtapose compact cards or stack for full-width content."
     },
     "Stack": {
-      "signature": "Stack(items: (Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "signature": "Stack(items: (Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | RoomPreview | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
       "description": "A vertical set of related tools. Can form a single column within Columns."
     },
     "Columns": {
-      "signature": "Columns(items: (Stack | Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
+      "signature": "Columns(items: (Stack | Diagram | Metric | Notice | OpeningInput | Choice | CheckRule | Verdict | EnergyEstimate | RoomPreview | Ranking | SpecSheet | ReplacementComparison | CutoutCheck | LightOutput | CustomerRequirements)[])",
       "description": "Put independent tools or stacks side by side, in the order requested."
     },
     "FollowUp": {
@@ -56,6 +56,10 @@
     "EnergyEstimate": {
       "signature": "EnergyEstimate()",
       "description": "Interactive electricity cost and savings calculator."
+    },
+    "RoomPreview": {
+      "signature": "RoomPreview(view: \"scene\" | \"plan\" | \"current\", roomType?: \"living\" | \"bedroom\" | \"empty\" | \"current\")",
+      "description": "Interactive lighting sketch. View is scene (3D), plan (overhead) or current. Select bedroom for a bed and nightstands, living for a sofa, empty for other spaces, current for follow-ups. The app applies user dimensions and asks for missing units."
     },
     "Ranking": {
       "signature": "Ranking(metric: \"lumens\" | \"watts\" | \"efficiency\")",
@@ -128,6 +132,9 @@
       "EnergyEstimate": {
         "$ref": "#/$defs/EnergyEstimate"
       },
+      "RoomPreview": {
+        "$ref": "#/$defs/RoomPreview"
+      },
       "Ranking": {
         "$ref": "#/$defs/Ranking"
       },
@@ -162,6 +169,7 @@
       "CheckRule",
       "Verdict",
       "EnergyEstimate",
+      "RoomPreview",
       "Ranking",
       "SpecSheet",
       "ReplacementComparison",
@@ -216,6 +224,9 @@
                 },
                 {
                   "$ref": "#/$defs/EnergyEstimate"
+                },
+                {
+                  "$ref": "#/$defs/RoomPreview"
                 },
                 {
                   "$ref": "#/$defs/Ranking"
@@ -302,6 +313,9 @@
                 },
                 {
                   "$ref": "#/$defs/EnergyEstimate"
+                },
+                {
+                  "$ref": "#/$defs/RoomPreview"
                 },
                 {
                   "$ref": "#/$defs/Ranking"
@@ -461,6 +475,33 @@
         "additionalProperties": false,
         "description": "Interactive electricity cost and savings calculator."
       },
+      "RoomPreview": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "scene",
+              "plan",
+              "current"
+            ]
+          },
+          "roomType": {
+            "type": "string",
+            "enum": [
+              "living",
+              "bedroom",
+              "empty",
+              "current"
+            ]
+          }
+        },
+        "required": [
+          "view"
+        ],
+        "additionalProperties": false,
+        "description": "Interactive lighting sketch. View is scene (3D), plan (overhead) or current. Select bedroom for a bed and nightstands, living for a sofa, empty for other spaces, current for follow-ups. The app applies user dimensions and asks for missing units."
+      },
       "Ranking": {
         "type": "object",
         "properties": {
@@ -587,6 +628,9 @@
                   "$ref": "#/$defs/EnergyEstimate"
                 },
                 {
+                  "$ref": "#/$defs/RoomPreview"
+                },
+                {
                   "$ref": "#/$defs/Ranking"
                 },
                 {
@@ -647,6 +691,9 @@
                 },
                 {
                   "$ref": "#/$defs/EnergyEstimate"
+                },
+                {
+                  "$ref": "#/$defs/RoomPreview"
                 },
                 {
                   "$ref": "#/$defs/Ranking"

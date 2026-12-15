@@ -1,6 +1,7 @@
 // Split the generated tree for display only. Keep the original nodes and the
 // model's ordering within each group for the inspector and subsequent turns.
 const sections = {
+  RoomPreview:"room",
   CheckRule:"checks", Verdict:"checks", CustomerRequirements:"requirements",
   Diagram:"drawings", Metric:"metrics", SpecSheet:"specs",
   EnergyEstimate:"costs", Ranking:"ratings", LightOutput:"ratings",
@@ -8,6 +9,7 @@ const sections = {
   Choice:"choice", Notice:"notice", Brief:"brief", FollowUp:"suggestions",
 };
 const names = {
+  room:"Room lighting",
   checks:"Adjust checks", requirements:"Edit requirements", drawings:"Cutout drawings",
   metrics:"Measurements", specs:"Product details", costs:"Electricity cost",
   ratings:"Compare ratings", fixtures:"Compare lights", opening:"Ceiling size",
@@ -45,6 +47,8 @@ export function focusReply(nodes) {
   let cards=0,actions=0;
   for(const node of all) {
     const key=kind(node);
+    // The room tool collects its own measurements, including missing units.
+    if(main==="room" && (key==="suggestions" || key==="choice"))continue;
     // A second copy of the same measurement guide or cost disclaimer adds no information.
     if (key==="notice" && ((node.props.topic==="opening" && hasInput) ||
         (node.props.topic==="usage" && hasCosts))) continue;

@@ -3,6 +3,7 @@ import spec from "./openui.spec.json" with { type:"json" };
 import { validSelection } from "./requirements.js";
 
 import {brands, fields, notices} from "./parts.js";
+import {roomTypes} from "./room.js";
 const parser = createParser(spec.schema, spec.root);
 const quote = JSON.stringify;
 export const maxProgram = 4000;
@@ -46,6 +47,7 @@ export function decodeProgram(value, draft=false) {
     if (!draft && (meta.incomplete || meta.errors.length || meta.unresolved.length || meta.orphaned.length || defs.length!==meta.statementCount)) return null;
     const seen=new Set(), rules=[], tools=[];
     let followups=0;
+    let preview;
     function serialize(node, inside=null) {
       if (!node || (draft && ((node.partial && node.typeName!=="Brief") || node.typeName==="Verdict" || node.typeName==="FollowUp"))) return null;
       const {typeName:name,props:p}=node;
@@ -82,6 +84,15 @@ export function decodeProgram(value, draft=false) {
             check(new Set(options.map(s=>s.toLowerCase())).size===options.length);
             args=copy(p.question,160)+", ["+options.join(", ")+"]";
           }
+          break;
+        case "RoomPreview":
+          check(["scene","plan","current"].includes(p.view));
+          args=quote(p.view);
+          if(p.roomType!==undefined) {
+            check([...roomTypes,"current"].includes(p.roomType));
+            args+=", "+quote(p.roomType);
+          }
+          preview={view:p.view,type:p.roomType??"current"};
           break;
         case "Diagram":
           check(brands.includes(p.brand));
@@ -140,8 +151,8 @@ export function decodeProgram(value, draft=false) {
     const guidance = tools.every(name=>["Brief","Choice","FollowUp"].includes(name)) &&
       (seen.has("Choice") || (seen.has("Brief") && followups>0));
     if (!draft && !guidance && (!!rules.length!==seen.has("Verdict") ||
-      !tools.some(n=>["CheckRule","Ranking","EnergyEstimate","ReplacementComparison","SpecSheet","Diagram","Notice","OpeningInput","Metric"].includes(n)))) return null;
-    return {workspace:"root = Workspace(["+nodes.join(", ")+"])",rules,tools,guidance};
+      !tools.some(n=>["CheckRule","Ranking","EnergyEstimate","RoomPreview","ReplacementComparison","SpecSheet","Diagram","Notice","OpeningInput","Metric"].includes(n)))) return null;
+    return {workspace:"root = Workspace(["+nodes.join(", ")+"])",rules,tools,guidance,...(preview&&{preview})};
   } catch { return null; }
 }
 

@@ -1,4 +1,6 @@
 import WorkspaceView from "./WorkspaceView.jsx";
+import RoomView from "./RoomView.jsx";
+import {roomTypes} from "./room.js";
 import {DiagramView, MetricView, NoticeView, OpeningInputView, ChoiceView} from "./Parts.jsx";
 import {brands, fields, notices} from "./parts.js";
 import { BriefView, GroupView, FollowUpView, SheetView } from "./Generated.jsx";
@@ -74,7 +76,11 @@ const Choice = defineComponent({
   name:"Choice", description:"Ask one relevant clarifying question. Give two to four distinct first-person answers that can be sent verbatim. Works alone.",
   props:z.object({question:z.string(),options:z.array(z.string())}), component:ChoiceView,
 });
-const tools = [Diagram, Metric, Notice, OpeningInput, Choice, CheckRule, Verdict, EnergyEstimate, Ranking, SpecSheet, ReplacementComparison, CutoutCheck, LightOutput, CustomerRequirements];
+const RoomPreview = defineComponent({
+  name:"RoomPreview", description:"Interactive lighting sketch. View is scene (3D), plan (overhead) or current. Select bedroom for a bed and nightstands, living for a sofa, empty for other spaces, current for follow-ups. The app applies user dimensions and asks for missing units.",
+  props:z.object({view:z.enum(["scene","plan","current"]),roomType:z.enum([...roomTypes,"current"]).optional()}),component:RoomView,
+});
+const tools = [Diagram, Metric, Notice, OpeningInput, Choice, CheckRule, Verdict, EnergyEstimate, RoomPreview, Ranking, SpecSheet, ReplacementComparison, CutoutCheck, LightOutput, CustomerRequirements];
 const Group = defineComponent({
   name:"Group", description:"A titled region. Use columns to juxtapose compact cards or stack for full-width content.",
   props:z.object({title:z.string(), layout:z.enum(["stack","columns"]), items:z.array(z.union(tools.map(t=>t.ref)))}),

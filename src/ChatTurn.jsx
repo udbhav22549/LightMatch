@@ -19,6 +19,8 @@ function Answer({turn, busy, patch, ask, save, saved, openDialog}) {
     patch(turn.id, {settings:next, unchecked:[...disabled].filter(k=>!next?.selected.includes(k))});
   }
   const state = {
+    room:turn.room, roomErrors:turn.roomErrors,
+    setRoom:(room,errors=[])=>patch(turn.id,{room,roomErrors:errors,usage:room.count==null?usage:{...usage,count:String(room.count)}}),
     busy, expandedEditor:turn.expandedEditor, streaming:turn.status==="pending", request:prompt, settings, rawOpening, opening, usage, view, suggestion, saved,
     editing, report, checking:workspace.includes("CutoutCheck(") || workspace.includes("OpeningInput("), setSettings, openDialog,
     setUsage:value=>patch(turn.id,{usage:value}),

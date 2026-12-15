@@ -191,7 +191,7 @@ function App() {
     if(localRequest) setSamples(true);
     const id=newId();
     const {pending,reply,context,cutoutMm}=prepareTurn(turns,prompt,id,sourceId ?? editedTurn.current);
-    const sample=()=>sampleFor(prompt,cutoutMm,context.settings?.selected,context.workspace.includes("OpeningInput("));
+    const sample=()=>sampleFor(prompt,cutoutMm,context.settings?.selected,context.workspace.includes("OpeningInput("),context.workspace.includes("RoomPreview("));
     const active=new AbortController();
     active.id=id;
     controller.current=active;

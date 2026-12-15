@@ -1,4 +1,5 @@
 import { original, parseOpening } from "./catalog.js";
+import {roomRequest,withoutRoomSize,requestedRoomType} from "./room.js";
 export { validateWorkspace } from "./program.js";
 
 export const compareExample = 'root = Workspace([ReplacementComparison("fixtures")])';
@@ -34,8 +35,8 @@ export function explicitOpening(text) {
 export function unsupportedModel(text) {
   if (/\b(?:bulbs?|tubes?|tube ?lights?|battens?|street ?lights?|flood ?lights?|strip ?lights?|switches|pendants?)\b/i.test(text)) return true;
   const normalized = text.toUpperCase().replace(/\bD[\s-]+(?=\d)/g, "D");
-  const cleaned = normalized
-    .replace(/\b\d+(?:\.\d+)?\s*(MM|CM|W|K|LM|INCH(?:ES)?|WATTS?|LUMENS?)\b/g, "")
+  const cleaned = withoutRoomSize(normalized)
+    .replace(/\b\d+(?:\.\d+)?\s*(M|FT|FEET|MM|CM|W|K|LM|LX|LUX|INCH(?:ES)?|WATTS?|LUMENS?)\b/g, "")
     .replace(/\b(IP20|IP44|4000K|3D|2D)\b/g, "");
   const codes = cleaned.match(/\b(?:[A-Z]+-?\d+[A-Z\d-]*|\d+[A-Z]+|\d{5,})\b/g) ?? [];
   if (codes.some(code => ![original.id, "DN296B", "LED12S-4000", "919515812855", "15R"].includes(code))) return true;
@@ -52,7 +53,8 @@ export function isIntroduction(text) {
 }
 
 // Offline sample requests use local cues, never a model-generated measurement.
-export function sampleFor(text, opening=null, active=[], askedForSize=false) {
+export function sampleFor(text, opening=null, active=[], askedForSize=false, priorRoom=false) {
+  if(roomRequest(text,priorRoom))return 'root = Workspace([RoomPreview("current", "'+(requestedRoomType(text)??"current")+'")])';
   text=inMillimetres(text);
   if (isIntroduction(text)) return 'root = Workspace([Brief("Hi! What do you need help with?", "Choose a starting point or describe your current light."), FollowUp("Check my ceiling opening"), FollowUp("Compare brightness"), FollowUp("Estimate running costs")])';
   if (/need help measuring/i.test(text) || (!opening && /^(check my ceiling opening|what will fit in my ceiling\??)$/i.test(text))) return "root = Workspace([OpeningInput()])";
